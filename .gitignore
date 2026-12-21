@@ -1,0 +1,37 @@
+# Android / Java build products
+/build/
+/out/
+/dist/
+*.apk
+*.idsig
+*.aab
+*.dex
+*.class
+*.aar
+*.log
+*.part
+
+# Local signing material and machine-specific settings
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+private.txt
+keystore.properties
+local.properties
+adbkey*
+.env
+.env.*
+/local/
+/work/
+/lab/
+
+# Editors
+.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
