@@ -4,10 +4,17 @@
 
 WiFiPick 可以查看当前 Wi-Fi 的频段和信道，找出同名的 2.4 GHz 开放接入点，向 Android 提交连接建议。基础功能无需 Root、电脑或 Shizuku。
 
-**[下载 Android 版 v3.0](https://github.com/Kyle0401/WiFiPick/releases/download/v3.0/WiFiPick-3.0.apk)** · [版本说明与校验文件](https://github.com/Kyle0401/WiFiPick/releases/tag/v3.0) · [vivo Y33s 实测与恢复方法](docs/y33s.md) · [从源码构建](docs/build.md)
+## 选择应用
+
+| 需求 | 下载 | 文档 |
+| --- | --- | --- |
+| 看 Wi-Fi 频段，找同名的 2.4 GHz 接入点 | [校园网选频 3.0 · APK](https://github.com/Kyle0401/WiFiPick/releases/download/v3.0/WiFiPick-3.0.apk) | [版本说明](https://github.com/Kyle0401/WiFiPick/releases/tag/v3.0) · [从源码构建](docs/build.md) |
+| 已经绑定了 2.4 GHz 接入点，希望切到 5 GHz 后自动恢复 | [热点守护 1.2 · APK](https://github.com/Kyle0401/WiFiPick/releases/download/hotspot-guard-v1.2/HotspotGuard-1.2.apk) | [源码、用法与实测](hotspot-guard/README.md) · [发布附件](https://github.com/Kyle0401/WiFiPick/releases/tag/hotspot-guard-v1.2) |
+
+两款应用可以同时安装。**校园网选频**适用于 Android 12 及以上，Android 决定是否采纳连接建议。测试用的 vivo Y33s 接受了建议，重连后仍选了 5 GHz。最后通过[单独的 USB 调试步骤](docs/y33s.md)指定接入点，才让手机和热点都切到 2.4 GHz。
 
 > [!IMPORTANT]
-> 适用于 Android 12 及以上。系统决定是否采纳连接建议。在 vivo Y33s 上，系统接受了建议，重连后仍选了 5 GHz。最后通过单独的 USB 调试步骤指定接入点，才让手机和热点都切到 2.4 GHz。APK 不会自动执行这一步。
+> **热点守护 1.2** 专用于已保存指定接入点的 vivo Y33s（V2166A）和开放式 UCAS 网络。它不会创建初始绑定。亮屏后若手机又切到 5 GHz，守护会尝试重连，期间可能短暂离线。拔线实测中，两次热点恢复分别约用 7 秒和 12 秒。重启手机后需手动启动守护。
 
 ## 先用另一台手机测热点
 
@@ -62,7 +69,7 @@ Android 可能继续使用已保存的网络。提交建议、写入配置和实
 
 检查手机 A 是否保持校园网登录、开启热点后 WLAN 是否断开，以及手机 B 关闭移动数据后能否通过热点上网。向日葵 C1 Pro 蓝牙版由手机 B 完成配网，之后要让手机 A 留在覆盖范围内并保持热点开启。详见[贝锐配网手册](https://service.oray.com/question/28584.html)。
 
-## 权限和本地数据
+## 校园网选频的权限和本地数据
 
 - [应用清单](AndroidManifest.xml) 不声明 `INTERNET` 权限。Wi-Fi 与网络状态权限用于读频、扫描和提交建议。Android 的 [Wi-Fi 扫描要求](https://developer.android.com/develop/connectivity/wifi/wifi-scan) 涉及位置权限，应用不读取定位坐标。
 - 本地偏好中会保存所选网络名、接入点地址（BSSID）、频率和恢复预设所需的信息。应用不索取校园网账号、密码或验证码。
@@ -70,10 +77,12 @@ Android 可能继续使用已保存的网络。提交建议、写入配置和实
 
 ## 开发
 
-项目使用 Java 和 Android SDK 命令行工具，无需 Gradle。Windows 上用 PowerShell 7 运行以下命令，脚本先执行 19 项检查，再打包、签名并校验 APK。
+两款应用分别构建，使用 Java 和 Android SDK 命令行工具，无需 Gradle。以下命令在仓库根目录构建 WiFiPick 3.0，脚本先执行 19 项检查，再打包、签名并校验 APK。
 
 ```powershell
 .\build.ps1 -Sdk 'C:\Android\sdk' -Jdk 'C:\Program Files\Java\jdk-19'
 ```
 
 [构建指南](docs/build.md) 包含工具版本、测试范围、签名说明和依赖来源。应用代码在 [src](src)，测试在 [tests](tests)，Shizuku API 的许可见 [MIT 许可文本](libs/Shizuku-LICENSE.txt)。
+
+要构建「热点守护」，请进入 [hotspot-guard](hotspot-guard/) 目录运行该目录的构建脚本。它有独立的应用包名、17 项策略检查和签名，不依赖 WiFiPick 或 Shizuku。

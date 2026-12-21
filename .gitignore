@@ -1,5 +1,6 @@
 # Android / Java build products
 /build/
+/hotspot-guard/build/
 /out/
 /dist/
 *.apk
