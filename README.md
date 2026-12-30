@@ -86,3 +86,8 @@ Android 可能继续使用已保存的网络。提交建议、写入配置和实
 [构建指南](docs/build.md) 包含工具版本、测试范围、签名说明和依赖来源。应用代码在 [src](src)，测试在 [tests](tests)，Shizuku API 的许可见 [MIT 许可文本](libs/Shizuku-LICENSE.txt)。
 
 要构建「热点守护」，请进入 [hotspot-guard](hotspot-guard/) 目录运行该目录的构建脚本。它有独立的应用包名、17 项策略检查和签名，不依赖 WiFiPick 或 Shizuku。
+
+## 贡献者
+
+- [Kyle0401](https://github.com/Kyle0401) · 项目开发与维护。
+- [Codex](https://github.com/codex) · OpenAI 编程助手，协助编写 WiFiPick 代码。
